@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五行能量密码 / Five Elements Energy Code</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+:root {
+--primary-color: #5D4037;
+--secondary-color: #3498db;
+--background-color: #faf8f4;
+--card-background: white;
+--text-color: #333;
+--shadow-color: rgba(0,0,0,0.08);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: "Noto Serif SC", "Playfair Display", serif;
+background-color: var(--background-color);
+margin: 0;
+padding: 0;
+color: var(--text-color);
+line-height: 1.6;
+}
+
+header {
+background: linear-gradient(135deg, #D7CCC8 0%, #BCAAA4 100%);
+color: var(--primary-color);
+padding: 30px 20px;
+text-align: center;
+margin-bottom: 30px;
+}
+
+.logo-title {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 20px;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.logo-img {
+width: 120px;
+height: 120px;
+border-radius: 50%;
+object-fit: cover;
+}
+
+.title-text {
+text-align: left;
+flex: 1;
+}
+
+.title-text h1 {
+margin: 0;
+line-height: 1.2;
+}
+
+.main-title-en {
+font-size: 2em;
+font-weight: 700;
+margin: 0 0 8px 0;
+text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.main-title-zh {
+font-size: 1.6em;
+margin: 0;
+font-weight: 500;
+opacity: 0.95;
+}
+
+.subtitle {
+font-size: 1.1em;
+margin: 12px 0 0 0;
+opacity: 0.9;
+font-weight: 300;
+font-style: italic;
+}
+
+main {
+max-width: 1400px;
+margin: 0 auto 30px;
+padding: 0 15px;
+}
+
+section {
+background: var(--card-background);
+padding: 20px;
+border-radius: 10px;
+box-shadow: 0 3px 12px var(--shadow-color);
+border: 1px solid #e8e8e8;
+margin-bottom: 25px;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+h3 {
+color: #2c3e50;
+border-bottom: 2px solid var(--secondary-color);
+padding-bottom: 8px;
+margin-top: 0;
+font-size: 1.3em;
+}
+
+/* 三列布局 - 高度减少30% */
+.section-container {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 20px;
+align-items: stretch;
+}
+
+.user-data-section,
+.user-data-section ~ section:nth-of-type(2),
+.energy-strength-section {
+grid-row: 1;
+display: flex;
+flex-direction: column;
+min-height: 420px;
+}
+
+/* 输入区域 */
+.input-group {
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.input-group label {
+font-weight: 600;
+color: #2c3e50;
+margin-bottom: 3px;
+font-size: 14px;
+}
+
+.input-group input,
+.input-group select {
+padding: 10px;
+border: 2px solid #e1e8ed;
+border-radius: 8px;
+font-size: 14px;
+transition: border-color 0.3s ease;
+background: white;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+border-color: var(--secondary-color);
+outline: none;
+box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+button {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 8px;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+margin-top: auto;
+}
+
+button:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+transform: translateY(0);
+}
+
+/* 基本属性区域 */
+.core-attribute-icon {
+width: 90px;
+height: 90px;
+display: block;
+margin: 0 auto 10px;
+object-fit: contain;
+}
+
+.day-master-title {
+text-align: center;
+margin: 10px 0 15px 0;
+}
+
+.day-master-en {
+font-size: 1.1em;
+font-weight: 600;
+color: #e74c3c;
+margin-bottom: 5px;
+}
+
+.day-master-zh {
+font-size: 1em;
+color: #e74c3c;
+font-weight: 500;
+}
+
+.bazi-info {
+margin: 15px 0;
+}
+
+.bazi-row {
+display: flex;
+justify-content: space-between;
+margin: 6px 0;
+padding: 6px 0;
+border-bottom: 1px solid #f0f0f0;
+font-size: 14px;
+}
+
+.bazi-label {
+font-weight: 600;
+color: #2c3e50;
+}
+
+.bazi-value {
+color: #7f8c8d;
+font-weight: 500;
+text-align: right;
+flex: 1;
+margin-left: 10px;
+}
+
+.ganzhi-combination {
+background: #f8f9fa;
+padding: 12px;
+border-radius: 8px;
+margin-top: 10px;
+text-align: center;
+font-size: 1.2em;
+font-weight: 700;
+color: #e74c3c;
+line-height: 1.4;
+}
+
+.zodiac-info {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin-bottom: 15px;
+}
+
+.zodiac-item {
+text-align: center;
+padding: 12px;
+background: #f8f9fa;
+border-radius: 8px;
+}
+
+.zodiac-title {
+font-weight: 600;
+margin-bottom: 8px;
+color: #2c3e50;
+font-size: 12px;
+}
+
+.zodiac-icon {
+width: 50px !important;
+height: 50px !important;
+margin: 0 auto 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 32px !important;
+}
+
+.zodiac-label {
+font-weight: 500;
+color: #34495e;
+font-size: 12px;
+}
+
+/* 幸运分值样式 - 数字位置向左调整 */
+.luck-score-main {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 12px;
+background: #f8f9fa;
+border-radius: 8px;
+margin-top: auto;
+}
+
+.luck-score-text {
+display: flex;
+flex-direction: column;
+flex: 1;
+}
+
+.luck-score-en {
+font-size: 0.9em;
+font-weight: 600;
+color: #2c3e50;
+margin-bottom: 2px;
+}
+
+.luck-score-zh {
+font-size: 0.85em;
+color: #2c3e50;
+opacity: 0.8;
+}
+
+.luck-score-number {
+font-size: 2.2em;
+font-weight: 800;
+color: #e74c3c;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+margin-left: 15px; /* 向左移动 */
+}
+
+/* 能量强度区域 - 喜欢/讨厌能量样式 */
+.element-preferences {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin: 12px 0;
+}
+
+.preference-item {
+text-align: center;
+padding: 10px;
+border-radius: 8px;
+font-weight: 600;
+}
+
+.like-element {
+background: #f1f8e9;
+color: #2e7d32;
+}
+
+.dislike-element {
+background: #fce4ec;
+color: #c62828;
+}
+
+.preference-label {
+font-size: 11px;
+margin-bottom: 5px;
+opacity: 0.9;
+}
+
+.preference-value {
+font-size: 1em;
+}
+
+/* 能量强度区域 */
+.energy-strength-section #radarChart {
+height: 220px !important;
+min-height: 220px;
+margin-bottom: 12px;
+}
+
+.energy-bars {
+margin: 12px 0;
+gap: 8px;
+}
+
+.energy-bar {
+display: flex;
+align-items: center;
+margin: 5px 0;
+}
+
+.energy-label {
+width: 65px;
+font-weight: 600;
+color: #2c3e50;
+font-size: 12px;
+}
+
+.energy-progress {
+flex: 1;
+height: 14px;
+background: #eee;
+border-radius: 7px;
+margin: 0 10px;
+overflow: hidden;
+}
+
+.energy-fill {
+height: 100%;
+transition: width 1s ease-in-out;
+}
+
+.energy-value {
+width: 35px;
+text-align: right;
+font-weight: bold;
+color: #2c3e50;
+font-size: 12px;
+}
+
+/* 五行能量条颜色 */
+.wood .energy-fill { background: #8bc34a; }
+.fire .energy-fill { background: #ff5722; }
+.earth .energy-fill { background: #795548; }
+.metal .energy-fill { background: #607d8b; }
+.water .energy-fill { background: #2196f3; }
+
+/* 趋势图区域 */
+#trendChart {
+height: 300px !important;
+min-height: 300px;
+}
+
+/* 五行图标行 - 修复移动端显示问题 */
+.elements-row {
+display: flex;
+justify-content: center;
+gap: 15px;
+flex-wrap: wrap;
+margin: 12px 0;
+}
+
+.element-item {
+text-align: center;
+min-width: 60px;
+flex: 1;
+max-width: 80px; /* 限制最大宽度 */
+}
+
+.element-icon {
+width: 50px;
+height: 50px;
+margin-bottom: 6px;
+object-fit: contain;
+}
+
+.element-label {
+font-weight: 600;
+color: #2c3e50;
+font-size: 11px;
+word-break: keep-all;
+white-space: nowrap;
+}
+
+/* 响应式设计 - 优化移动端体验 */
+@media (max-width: 1200px) {
+.section-container {
+gap: 15px;
+}
+
+section {
+padding: 18px;
+}
+}
+
+@media (max-width: 1024px) {
+.section-container {
+grid-template-columns: 1fr 1fr;
+}
+
+.energy-strength-section {
+grid-column: 1 / -1;
+grid-row: 2;
+}
+
+.main-title-en {
+font-size: 1.8em;
+}
+
+.main-title-zh {
+font-size: 1.5em;
+}
+}
+
+@media (max-width: 768px) {
+header {
+padding: 20px 15px;
+margin-bottom: 20px;
+}
+
+.logo-title {
+flex-direction: column;
+gap: 15px;
+}
+
+.logo-img {
+width: 100px;
+height: 100px;
+}
+
+.title-text {
+text-align: center;
+}
+
+.main-title-en {
+font-size: 1.6em;
+}
+
+.main-title-zh {
+font-size: 1.4em;
+}
+
+.subtitle {
+font-size: 1em;
+}
+
+main {
+padding: 0 10px;
+margin-bottom: 20px;
+}
+
+.section-container {
+grid-template-columns: 1fr;
+gap: 15px;
+/* 确保输入信息模块在移动端可见 */
+display: flex;
+flex-direction: column;
+}
+
+/* 移动端重新排序 - 按照要求的顺序 */
+.user-data-section {
+order: 3; /* 输入信息 - 第3位 */
+}
+
+.user-data-section ~ section:nth-of-type(2) {
+order: 4; /* 基本属性 - 第4位 */
+}
+
+.energy-strength-section {
+order: 5; /* 能量强度 - 第5位 */
+}
+
+/* 年度运势模块排序 */
+.section-container section:nth-of-type(4) {
+order: 6; /* 年度运势 - 第6位 */
+}
+
+/* 能量分析模块排序 */
+.section-container section:nth-of-type(5) {
+order: 7; /* 能量分析 - 第7位 */
+}
+
+/* 联系方式模块排序 */
+.section-container section:nth-of-type(6) {
+order: 8; /* 获取详细分析 - 第8位 */
+}
+
+.user-data-section,
+.user-data-section ~ section:nth-of-type(2),
+.energy-strength-section {
+grid-column: 1;
+min-height: auto;
+}
+
+section {
+padding: 15px;
+margin-bottom: 15px;
+}
+
+h3 {
+font-size: 1.2em;
+}
+
+.zodiac-info {
+grid-template-columns: 1fr;
+gap: 10px;
+}
+
+.element-preferences {
+grid-template-columns: 1fr;
+gap: 8px;
+}
+
+.ganzhi-combination {
+font-size: 1.1em;
+}
+
+#trendChart {
+height: 250px !important;
+}
+
+/* 修复五行图标在移动端的显示 */
+.elements-row {
+gap: 10px;
+justify-content: space-between;
+}
+
+.element-item {
+min-width: 55px;
+max-width: 55px;
+flex: 0 0 auto;
+}
+
+.element-icon {
+width: 45px;
+height: 45px;
+}
+
+.element-label {
+font-size: 10px;
+}
+}
+
+@media (max-width: 480px) {
+header {
+padding: 15px 10px;
+}
+
+.logo-img {
+width: 80px;
+height: 80px;
+}
+
+.main-title-en {
+font-size: 1.4em;
+}
+
+.main-title-zh {
+font-size: 1.2em;
+}
+
+.subtitle {
+font-size: 0.9em;
+}
+
+section {
+padding: 12px;
+}
+
+.input-group input,
+.input-group select {
+padding: 8px;
+}
+
+button {
+padding: 10px 15px;
+font-size: 13px;
+}
+
+.core-attribute-icon {
+width: 70px;
+height: 70px;
+}
+
+.elements-row {
+gap: 8px;
+}
+
+.element-item {
+min-width: 50px;
+max-width: 50px;
+}
+
+.element-icon {
+width: 40px;
+height: 40px;
+}
+
+.element-label {
+font-size: 9px;
+}
+
+.luck-score-number {
+font-size: 1.8em;
+}
+}
+
+@media (max-width: 360px) {
+.logo-title {
+gap: 10px;
+}
+
+.logo-img {
+width: 70px;
+height: 70px;
+}
+
+.main-title-en {
+font-size: 1.2em;
+}
+
+.main-title-zh {
+font-size: 1.1em;
+}
+
+.ganzhi-combination {
+font-size: 1em;
+}
+
+/* 在超小屏幕上进一步调整五行图标 */
+.elements-row {
+gap: 5px;
+}
+
+.element-item {
+min-width: 45px;
+max-width: 45px;
+}
+
+.element-icon {
+width: 35px;
+height: 35px;
+}
+
+.element-label {
+font-size: 8px;
+}
+}
+
+/* 特别针对五行图标行的响应式调整 */
+@media (max-width: 400px) {
+.elements-row {
+gap: 8px;
+}
+
+.element-item {
+min-width: 48px;
+max-width: 48px;
+}
+
+.element-icon {
+width: 38px;
+height: 38px;
+}
+
+.element-label {
+font-size: 9px;
+}
+}
+
+/* 加载动画 */
+.loading-overlay {
+display: none;
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: rgba(255,255,255,0.9);
+z-index: 1000;
+align-items: center;
+justify-content: center;
+border-radius: 10px;
+}
+
+.loading-overlay.active {
+display: flex;
+}
+
+.spinner {
+width: 40px;
+height: 40px;
+border: 4px solid #f3f3f3;
+border-top: 4px solid var(--secondary-color);
+border-radius: 50%;
+animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+/* 联系表单 */
+.contact-form input {
+width: 100%;
+padding: 10px;
+margin: 6px 0;
+border: 2px solid #e1e8ed;
+border-radius: 8px;
+font-size: 14px;
+}
+
+footer {
+text-align: center;
+padding: 15px;
+background: #2c3e50;
+color: white;
+margin-top: 30px;
+font-size: 0.9em;
+}
+
+/* 性能优化：减少重绘和重排 */
+.performance-optimized {
+will-change: transform;
+backface-visibility: hidden;
+}
+
+/* 滚动优化 */
+.smooth-scroll {
+scroll-behavior: smooth;
+}
+</style>
+</head>
+<body class="smooth-scroll">
+<header>
+<div class="logo-title">
+<img src="https://i.postimg.cc/crp90g4H/zhi-yun-tanglogo-kao-bei.png" alt="知运堂" class="logo-img performance-optimized">
+<div class="title-text">
+<div class="main-title-en">FIVE ELEMENTS ENERGY CODE</div>
+<div class="main-title-zh">五行能量密码</div>
+<div class="subtitle">探索你的先天能量图谱 · Discover Your Innate Energy Map</div>
+</div>
+</div>
+</header>
+
+<main>
+<!-- 1. 大标题 (header) -->
+<!-- 2. 神奇的五行能量 -->
+<section>
+<h3>神奇的五行能量 / The Wonder of Five Elements</h3>
+<p>五行代表宇宙中运行的五种能量：木、火、土、金、水。它们相生相克，循环流转，构成了万物的节律与平衡。每个人的出生时间，都蕴含着这五种能量的独特组合，形成了属于你的能量图谱。</p>
+<p>The Five Elements — Wood, Fire, Earth, Metal, and Water — represent the dynamic forces of the universe. They interact in cycles of creation and control, shaping both nature and human destiny. Your birth data encodes your unique energy pattern.</p>
+<div class="elements-row">
+<div class="element-item"><img src="https://i.postimg.cc/ZCG74BK5/zhi-yun-tang-wu-xing-tu-biao-mu.png" alt="木" class="element-icon performance-optimized"><div class="element-label">木 Wood</div></div>
+<div class="element-item"><img src="https://i.postimg.cc/1fkCsn55/zhi-yun-tang-wu-xing-tu-biao-huo.png" alt="火" class="element-icon performance-optimized"><div class="element-label">火 Fire</div></div>
+<div class="element-item"><img src="https://i.postimg.cc/MvCPqMKZ/zhi-yun-tang-wu-xing-tu-biao-tu.png" alt="土" class="element-icon performance-optimized"><div class="element-label">土 Earth</div></div>
+<div class="element-item"><img src="https://i.postimg.cc/rKBnM0FR/zhi-yun-tang-wu-xing-tu-biao-jin.png" alt="金" class="element-icon performance-optimized"><div class="element-label">金 Metal</div></div>
+<div class="element-item"><img src="https://i.postimg.cc/Yh5nMGqW/zhi-yun-tang-wu-xing-tu-biao-shui.png" alt="水" class="element-icon performance-optimized"><div class="element-label">水 Water</div></div>
+</div>
+</section>
+
+<div class="section-container">
+<!-- 3. 输入信息 -->
+<section class="user-data-section">
+<h3>输入信息 / Input</h3>
+<div class="input-group">
+<label>姓名 / Name *</label>
+<input type="text" id="userName" placeholder="请输入您的姓名">
+<label>出生日期 / Birth Date *</label>
+<input type="date" id="birthDate" value="2000-01-01">
+<label>出生时间 / Birth Time (Optional)</label>
+<input type="time" id="birthTime">
+<label>性别 / Gender *</label>
+<select id="gender"><option value="male">男 / Male</option><option value="female">女 / Female</option></select>
+<label>出生地 / Birthplace (Optional)</label>
+<input type="text" id="birthPlace" placeholder="城市, 国家">
+<button onclick="generateEnergyChart()">点击查看五行运势 / View Energy Fortune</button>
+</div>
+</section>
+
+<!-- 4. 基本属性 -->
+<section>
+<h3>基本属性 / Core Attributes</h3>
+<img src="https://i.postimg.cc/vcJqbgH9/zhi-yun-tang-wu-xing-tu-li-huo.png" alt="火属性" class="core-attribute-icon performance-optimized" id="coreAttributeIcon">
+<div class="day-master-title">
+<div class="day-master-en" id="dayMasterEn">You belong to Fire Element</div>
+<div class="day-master-zh" id="dayMasterZh">你是火命人</div>
+</div>
+<div class="bazi-info">
+<div class="bazi-row"><span class="bazi-label">你的干支组合:</span><span class="bazi-value" id="ganzhiDisplay">-</span></div>
+</div>
+<div class="zodiac-info">
+<div class="zodiac-item">
+<div class="zodiac-title">星座 / Constellation</div>
+<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/264c.svg" alt="狮子座" class="zodiac-icon performance-optimized" id="constellationIcon">
+<div class="zodiac-label" id="constellationName">狮子座 / Leo</div>
+</div>
+<div class="zodiac-item">
+<div class="zodiac-title">中国生肖 / Chinese Zodiac</div>
+<div class="zodiac-icon" id="chineseZodiacIcon">🐉</div>
+<div class="zodiac-label" id="chineseZodiac">龙 / Dragon</div>
+</div>
+</div>
+<div class="luck-score-main">
+<div class="luck-score-text">
+<div class="luck-score-en">Your Luck Index</div>
+<div class="luck-score-zh">你今天的幸运指数</div>
+</div>
+<div class="luck-score-number" id="luckScore">75</div>
+</div>
+</section>
+
+<!-- 5. 能量强度 -->
+<section class="energy-strength-section">
+<div class="loading-overlay" id="energyLoading"><div class="spinner"></div></div>
+<h3>能量强度 / Energy Strength</h3>
+<div id="radarChart"></div>
+<div class="energy-bars">
+<div class="energy-bar wood"><div class="energy-label">木 Wood</div><div class="energy-progress"><div class="energy-fill" id="woodEnergy"></div></div><div class="energy-value" id="woodValue">0%</div></div>
+<div class="energy-bar fire"><div class="energy-label">火 Fire</div><div class="energy-progress"><div class="energy-fill" id="fireEnergy"></div></div><div class="energy-value" id="fireValue">0%</div></div>
+<div class="energy-bar earth"><div class="energy-label">土 Earth</div><div class="energy-progress"><div class="energy-fill" id="earthEnergy"></div></div><div class="energy-value" id="earthValue">0%</div></div>
+<div class="energy-bar metal"><div class="energy-label">金 Metal</div><div class="energy-progress"><div class="energy-fill" id="metalEnergy"></div></div><div class="energy-value" id="metalValue">0%</div></div>
+<div class="energy-bar water"><div class="energy-label">水 Water</div><div class="energy-progress"><div class="energy-fill" id="waterEnergy"></div></div><div class="energy-value" id="waterValue">0%</div></div>
+</div>
+<div class="element-preferences">
+<div class="preference-item like-element">
+<div class="preference-label">你喜欢的能量 / Likes</div>
+<div class="preference-value" id="likeElement">火 / Fire</div>
+</div>
+<div class="preference-item dislike-element">
+<div class="preference-label">你讨厌的能量 / Dislikes</div>
+<div class="preference-value" id="dislikeElement">木 / Wood</div>
+</div>
+</div>
+</section>
+
+<!-- 6. 年度运势 -->
+<section><h3>年度运势 / Annual Fortune</h3><div id="trendChart"></div></section>
+
+<!-- 7. 能量分析 -->
+<section>
+<h3>能量分析 / Energy Analysis</h3>
+<p><strong>性格与个性 / Personality:</strong> <span id="personalityText">外向热情，行动力强，富有创造力。 / Outgoing and passionate, strong in action, creative and influential.</span></p>
+<p><strong>职业与财运 / Career & Wealth:</strong> <span id="careerText">适合从事与能量、沟通、创意、表演相关的领域。 / Suitable for fields related to energy, communication, creativity, and performance.</span></p>
+<p><strong>婚姻与情感 / Love:</strong> <span id="loveText">热情直接，感情丰富，重视真诚与灵魂共鸣。 / Passionate and direct, emotionally rich, value sincerity and soul resonance.</span></p>
+<p><strong>体质与健康 / Health:</strong> <span id="healthText">火旺者需注意心血与睡眠平衡，避免过度消耗。 / Fire-dominant individuals should balance heart energy and sleep, avoid overconsumption.</span></p>
+</section>
+
+<!-- 8. 获取详细分析 -->
+<section class="contact-form">
+<h3>获取详细分析 / Get Detailed Analysis</h3>
+<p>留下联系方式，获取更为全面的五行能量分析和个性化运势建议。</p>
+<input type="email" placeholder="电子邮箱 / Email">
+<input type="tel" placeholder="手机号码 / Phone">
+<input type="text" placeholder="其他联系方式 / Other">
+<button>提交并获取详细报告 / Submit & Get Full Report</button>
+</section>
+</div>
+</main>
+
+<footer>© 2025 知运堂 Zhiyun Hall · Based on Open Source Bazi Engine (sxtwl)</footer>
+
+<script>
+// 性能优化：使用缓存和节流
+const elementCache = new Map();
+let resizeTimeout;
+
+// 星座和生肖数据
+const zodiacData = {
+'白羊座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2648.svg', en: 'Aries', dates: [3,21,4,19] },
+'金牛座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2649.svg', en: 'Taurus', dates: [4,20,5,20] },
+'双子座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/264a.svg', en: 'Gemini', dates: [5,21,6,21] },
+'巨蟹座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/264b.svg', en: 'Cancer', dates: [6,22,7,22] },
+'狮子座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/264c.svg', en: 'Leo', dates: [7,23,8,22] },
+'处女座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/264d.svg', en: 'Virgo', dates: [8,23,9,22] },
+'天秤座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/264e.svg', en: 'Libra', dates: [9,23,10,23] },
+'天蝎座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/264f.svg', en: 'Scorpio', dates: [10,24,11,22] },
+'射手座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2650.svg', en: 'Sagittarius', dates: [11,23,12,21] },
+'摩羯座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2651.svg', en: 'Capricorn', dates: [12,22,1,19] },
+'水瓶座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2652.svg', en: 'Aquarius', dates: [1,20,2,18] },
+'双鱼座': { icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2653.svg', en: 'Pisces', dates: [2,19,3,20] }
+};
+
+const chineseZodiacData = {
+'鼠': { icon: '🐀', en: 'Rat' }, '牛': { icon: '🐂', en: 'Ox' }, '虎': { icon: '🐅', en: 'Tiger' },
+'兔': { icon: '🐇', en: 'Rabbit' }, '龙': { icon: '🐉', en: 'Dragon' }, '蛇': { icon: '🐍', en: 'Snake' },
+'马': { icon: '🐎', en: 'Horse' }, '羊': { icon: '🐑', en: 'Goat' }, '猴': { icon: '🐒', en: 'Monkey' },
+'鸡': { icon: '🐓', en: 'Rooster' }, '狗': { icon: '🐕', en: 'Dog' }, '猪': { icon: '🐖', en: 'Pig' }
+};
+
+// 五行分析文本 - 扩展更多分析内容
+const elementAnalysis = {
+wood: {
+personality: "富有创造力，适应力强，具有领导才能和开拓精神。喜欢自由，厌恶束缚，具有艺术气质和理想主义倾向。 / Creative, adaptable, with leadership skills and pioneering spirit. Love freedom, dislike constraints, with artistic temperament and idealism.",
+career: "适合从事教育、艺术、设计、环保、健康产业、出版、林业等领域。在这些领域能够充分发挥创造力和领导力。 / Suitable for education, arts, design, environmental protection, health industries, publishing, forestry. Can fully utilize creativity and leadership in these fields.",
+love: "感情丰富而细腻，重视精神层面的交流与共鸣。在爱情中追求灵魂伴侣，注重精神契合度。 / Emotionally rich and delicate, value spiritual communication and resonance. Pursue soulmates in love, focus on spiritual compatibility.",
+health: "需注意肝胆健康，保持情绪稳定和适度运动。容易出现头痛、眼睛疲劳、筋骨酸痛等问题。 / Pay attention to liver and gallbladder health, maintain emotional stability and moderate exercise. Prone to headaches, eye fatigue, muscle and bone pain."
+},
+fire: {
+personality: "外向热情，行动力强，富有创造力和感染力。性格直率，喜欢表现，具有领导气质和表演天赋。 / Outgoing and passionate, strong in action, creative and influential. Straightforward personality, like to perform, with leadership qualities and performing talent.",
+career: "适合从事与能量、沟通、创意、表演、营销、领导管理相关的领域。在这些领域能够充分发挥热情和影响力。 / Suitable for fields related to energy, communication, creativity, performance, marketing, leadership management. Can fully utilize passion and influence in these fields.",
+love: "热情直接，感情丰富，重视真诚与灵魂共鸣。在爱情中主动积极，喜欢浪漫和刺激。 / Passionate and direct, emotionally rich, value sincerity and soul resonance. Active and positive in love, like romance and excitement.",
+health: "火旺者需注意心血与睡眠平衡，避免过度消耗。容易出现心悸、失眠、高血压、皮肤问题等。 / Fire-dominant individuals should balance heart energy and sleep, avoid overconsumption. Prone to palpitations, insomnia, high blood pressure, skin problems."
+},
+earth: {
+personality: "稳重可靠，务实踏实，具有责任感和耐心。性格温和，重视家庭，具有包容心和实践能力。 / Steady and reliable, practical and down-to-earth, with a sense of responsibility and patience. Gentle personality, value family, with tolerance and practical ability.",
+career: "适合从事房地产、建筑、农业、金融、教育、医疗等稳定行业。在这些领域能够发挥稳定性和责任感。 / Suitable for stable industries like real estate, construction, agriculture, finance, education, healthcare. Can utilize stability and responsibility in these fields.",
+love: "感情专一而持久，重视家庭和稳定的关系。在爱情中忠诚可靠，追求长久稳定的伴侣关系。 / Monogamous and lasting in love, value family and stable relationships. Loyal and reliable in love, pursue long-term stable partnerships.",
+health: "需注意脾胃消化系统，保持规律作息和饮食习惯。容易出现消化不良、肥胖、糖尿病等问题。 / Pay attention to spleen and stomach digestive system, maintain regular routine and eating habits. Prone to indigestion, obesity, diabetes."
+},
+metal: {
+personality: "果断坚定，追求完美，具有分析能力和执行力。性格刚毅，重视原则，具有组织能力和决策力。 / Decisive and firm, pursue perfection, with analytical skills and execution ability. Resolute personality, value principles, with organizational skills and decision-making ability.",
+career: "适合从事法律、金融、科技、管理、军事、精密制造等需要精确度的领域。在这些领域能够发挥分析能力和执行力。 / Suitable for fields requiring precision like law, finance, technology, management, military, precision manufacturing. Can utilize analytical skills and execution ability in these fields.",
+love: "感情理性而克制，重视忠诚和承诺。在爱情中谨慎选择，一旦确定就会忠诚守护。 / Rational and restrained in love, value loyalty and commitment. Cautious in choosing partners, once determined will be loyal.",
+health: "需注意呼吸系统和皮肤健康，保持适度运动。容易出现呼吸道疾病、皮肤过敏、便秘等问题。 / Pay attention to respiratory system and skin health, maintain moderate exercise. Prone to respiratory diseases, skin allergies, constipation."
+},
+water: {
+personality: "智慧灵活，适应力强，具有直觉和洞察力。性格深沉，善于思考，具有创造力和包容性。 / Wise and flexible, highly adaptable, with intuition and insight. Deep personality, good at thinking, with creativity and inclusiveness.",
+career: "适合从事研究、咨询、贸易、运输、旅游、艺术等需要智慧的领域。在这些领域能够发挥智慧和适应力。 / Suitable for wisdom-requiring fields like research, consulting, trade, transportation, tourism, arts. Can utilize wisdom and adaptability in these fields.",
+love: "感情深沉而敏感，重视心灵的契合与默契。在爱情中追求深度连接，注重精神交流。 / Deep and sensitive in love, value spiritual compatibility and默契. Pursue deep connections in love, focus on spiritual communication.",
+health: "需注意肾脏和泌尿系统，保持适度饮水和休息。容易出现肾脏问题、水肿、耳鸣、骨质疏松等。 / Pay attention to kidneys and urinary system, maintain adequate hydration and rest. Prone to kidney problems, edema, tinnitus, osteoporosis."
+}
+};
+
+// 年度运势数据生成器 - 根据生日生成个性化数据
+function generateAnnualFortuneData(birthDate) {
+const date = new Date(birthDate);
+const year = date.getFullYear();
+const month = date.getMonth() + 1;
+const day = date.getDate();
+
+// 基于生日生成个性化运势数据
+const baseValue = (year + month + day) % 100;
+const monthlyData = [];
+
+for (let i = 0; i < 12; i++) {
+// 根据月份和生日生成波动数据
+const monthlyBase = (baseValue + (i + 1) * 7) % 100;
+const fluctuation = Math.sin(i * 0.5) * 15; // 正弦波动
+const value = Math.max(20, Math.min(95, monthlyBase + fluctuation));
+monthlyData.push(Math.round(value));
+}
+
+return monthlyData;
+}
+
+// 图表变量
+let radar, trend;
+
+// 初始化图表
+function initCharts() {
+radar = echarts.init(document.getElementById('radarChart'));
+trend = echarts.init(document.getElementById('trendChart'));
+
+// 初始趋势图数据
+const initialData = generateAnnualFortuneData("2000-01-01");
+updateTrendChart(initialData);
+}
+
+// 更新趋势图
+function updateTrendChart(monthlyData) {
+const trendOption = {
+tooltip: {
+trigger: 'axis',
+formatter: function(params) {
+return `${params[0].name}<br/>运势指数: ${params[0].value}`;
+}
+},
+xAxis: {
+type: 'category',
+data: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']
+},
+yAxis: {
+type: 'value',
+max: 100,
+name: '运势指数'
+},
+series: [{
+data: monthlyData,
+type: 'line',
+smooth: true,
+areaStyle: {
+color: new echarts.graphic.LinearGradient(0,0,0,1,[
+{offset:0,color:'rgba(179,139,89,0.6)'},
+{offset:1,color:'rgba(179,139,89,0.1)'}
+])
+},
+lineStyle: { width: 3, color: '#b38b59' },
+symbol: 'circle',
+symbolSize: 6,
+markPoint: {
+data: [
+{ type: 'max', name: '最高' },
+{ type: 'min', name: '最低' }
+]
+}
+}],
+animation: true,
+animationDuration: 1500
+};
+trend.setOption(trendOption);
+}
+
+// 主要修改：调用后端API
+async function generateEnergyChart() {
+const userName = document.getElementById('userName').value;
+const birthDate = document.getElementById('birthDate').value;
+const birthTime = document.getElementById('birthTime').value;
+
+if (!userName || !birthDate) {
+alert('请输入姓名和出生日期');
+return;
+}
+
+autoSaveUserData();
+const loading = document.getElementById('energyLoading');
+loading.classList.add('active');
+
+try {
+const date = new Date(birthDate);
+const year = date.getFullYear();
+const month = date.getMonth() + 1;
+const day = date.getDate();
+let hour = 0;
+if (birthTime) {
+const timeParts = birthTime.split(':');
+hour = parseInt(timeParts[0]);
+}
+
+// 调用后端API
+const response = await fetch('/api/calculate-energy', {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify({year, month, day, hour})
+});
+
+const result = await response.json();
+
+if (!response.ok || !result.success) {
+throw new Error(result.error || '计算失败');
+}
+
+// 使用后端返回的数据
+updateBaziInfo(result.bazi);
+updateCoreAttribute(result.ganzhi, userName);
+updateRadarChart(result.energies);
+updateEnergyBars(result.energies);
+updateLuckPreferences(result.energies);
+updateEnergyAnalysis(result.energies);
+updateZodiacInfo(birthDate);
+updateGanzhiDisplay(result.ganzhi, birthTime);
+
+// 新增：根据生日更新年度运势
+const annualData = generateAnnualFortuneData(birthDate);
+updateTrendChart(annualData);
+
+} catch (error) {
+console.error('API调用失败:', error);
+alert('计算失败: ' + error.message);
+// 备用算法
+useFallbackAlgorithm(year, month, day, hour, birthDate);
+} finally {
+loading.classList.remove('active');
+}
+}
+
+// 备用算法
+function useFallbackAlgorithm(year, month, day, hour, birthDate) {
+const energies = calculateFallbackEnergy(year, month, day);
+const userName = document.getElementById('userName').value;
+updateBasicInfo(year, month, day);
+updateRadarChart(energies);
+updateEnergyBars(energies);
+updateLuckPreferences(energies);
+updateCoreAttribute(energies, userName);
+updateEnergyAnalysis(energies);
+updateGanzhiDisplay(null, document.getElementById('birthTime').value);
+
+// 新增：根据生日更新年度运势
+const annualData = generateAnnualFortuneData(birthDate);
+updateTrendChart(annualData);
+}
+
+function calculateFallbackEnergy(year, month, day) {
+const base = (year + month + day) % 100;
+return {
+wood: (base + 10) % 40 + 30,
+fire: (base + 20) % 40 + 30,
+earth: (base + 30) % 40 + 30,
+metal: (base + 40) % 40 + 30,
+water: (base + 50) % 40 + 30
+};
+}
+
+// 更新干支组合显示
+function updateGanzhiDisplay(ganzhiData, birthTime) {
+const displayElement = document.getElementById('ganzhiDisplay');
+
+if (!ganzhiData) {
+// 如果没有干支数据，生成模拟数据
+const hasTime = birthTime && birthTime !== '';
+if (hasTime) {
+displayElement.textContent = "甲子 乙丑 丙寅 丁卯";
+} else {
+displayElement.textContent = "甲子 乙丑 丙寅";
+}
+return;
+}
+
+// 如果有真实的干支数据，使用真实数据
+let ganzhiText = `${ganzhiData.year_gan}${ganzhiData.year_zhi} ${ganzhiData.month_gan}${ganzhiData.month_zhi} ${ganzhiData.day_gan}${ganzhiData.day_zhi}`;
+
+if (birthTime && birthTime !== '') {
+ganzhiText += ` ${ganzhiData.hour_gan}${ganzhiData.hour_zhi}`;
+}
+
+displayElement.textContent = ganzhiText;
+}
+
+// 更新函数
+function updateBaziInfo(baziData) {
+// 这个函数现在不需要了，因为干支组合已经移到主显示区域
+}
+
+function updateCoreAttribute(ganzhi, userName) {
+if (!ganzhi) {
+// 如果没有干支数据，使用默认值
+const defaultElement = { en: 'Fire', zh: '火' };
+document.getElementById('coreAttributeIcon').src = 'https://i.postimg.cc/vcJqbgH9/zhi-yun-tang-wu-xing-tu-li-huo.png';
+document.getElementById('dayMasterEn').textContent = `You belong to ${defaultElement.en} Element`;
+document.getElementById('dayMasterZh').textContent = `${userName || '你'}是${defaultElement.zh}命人`;
+return;
+}
+
+// 根据日干确定命格
+const dayGan = ganzhi.day_gan;
+const dayMasterMap = {
+'甲': { en: 'Wood', zh: '木' },
+'乙': { en: 'Wood', zh: '木' },
+'丙': { en: 'Fire', zh: '火' },
+'丁': { en: 'Fire', zh: '火' },
+'戊': { en: 'Earth', zh: '土' },
+'己': { en: 'Earth', zh: '土' },
+'庚': { en: 'Metal', zh: '金' },
+'辛': { en: 'Metal', zh: '金' },
+'壬': { en: 'Water', zh: '水' },
+'癸': { en: 'Water', zh: '水' }
+};
+
+const elementInfo = dayMasterMap[dayGan] || { en: 'Fire', zh: '火' };
+
+const attributeIcons = {
+wood: 'https://i.postimg.cc/PPg3TprD/zhi-yun-tang-wu-xing-tu-li-mu.png',
+fire: 'https://i.postimg.cc/vcJqbgH9/zhi-yun-tang-wu-xing-tu-li-huo.png',
+earth: 'https://i.postimg.cc/Cz3PSBL4/zhi-yun-tang-wu-xing-tu-li-tu.png',
+metal: 'https://i.postimg.cc/QH24h9xg/zhi-yun-tang-wu-xing-tu-li-jin.png',
+water: 'https://i.postimg.cc/nCyRpjcY/zhi-yun-tang-wu-xing-tu-li-shui.png'
+};
+
+document.getElementById('coreAttributeIcon').src = attributeIcons[elementInfo.en.toLowerCase()];
+document.getElementById('dayMasterEn').textContent = `You belong to ${elementInfo.en} Element`;
+// 主要修改：在中文显示中加入用户名
+document.getElementById('dayMasterZh').textContent = `${userName || '你'}是${elementInfo.zh}命人`;
+}
+
+function updateRadarChart(energies) {
+const radarOption = {
+tooltip: {},
+radar: {
+indicator: [
+{ name: '木 Wood', max: 100 },
+{ name: '火 Fire', max: 100 },
+{ name: '土 Earth', max: 100 },
+{ name: '金 Metal', max: 100 },
+{ name: '水 Water', max: 100 }
+],
+splitArea: { areaStyle: { color: ['#faf8f4'] } },
+shape: 'circle',
+radius: '65%'
+},
+series: [{
+type: 'radar',
+data: [{
+value: [
+energies.wood || 40,
+energies.fire || 90,
+energies.earth || 70,
+energies.metal || 50,
+energies.water || 60
+],
+name: '能量强度 / Energy Strength',
+areaStyle: {
+color: new echarts.graphic.RadialGradient(0.5,0.5,1,[
+{offset:0,color:'rgba(179,139,89,0.6)'},
+{offset:1,color:'rgba(179,139,89,0.1)'}
+])
+},
+lineStyle: { width: 2 },
+symbol: 'circle',
+symbolSize: 6
+}]
+}],
+animation: true,
+animationDuration: 2000,
+animationEasing: 'cubicOut'
+};
+radar.setOption(radarOption);
+}
+
+function updateEnergyBars(energies) {
+const elements = ['wood', 'fire', 'earth', 'metal', 'water'];
+elements.forEach((element, index) => {
+setTimeout(() => {
+const energyValue = energies[element] || 0;
+document.getElementById(element + 'Energy').style.width = energyValue + '%';
+document.getElementById(element + 'Value').textContent = energyValue + '%';
+}, index * 300);
+});
+}
+
+function updateLuckPreferences(energies) {
+const values = Object.values(energies);
+const maxIndex = values.indexOf(Math.max(...values));
+const minIndex = values.indexOf(Math.min(...values));
+
+const elementNames = {
+wood: { en: 'Wood', zh: '木' },
+fire: { en: 'Fire', zh: '火' },
+earth: { en: 'Earth', zh: '土' },
+metal: { en: 'Metal', zh: '金' },
+water: { en: 'Water', zh: '水' }
+};
+const elements = ['wood', 'fire', 'earth', 'metal', 'water'];
+
+document.getElementById('likeElement').textContent =
+elementNames[elements[maxIndex]].zh + ' / ' + elementNames[elements[maxIndex]].en;
+document.getElementById('dislikeElement').textContent =
+elementNames[elements[minIndex]].zh + ' / ' + elementNames[elements[minIndex]].en;
+
+// 幸运分值计算
+const luckScore = Math.round((Math.max(...values) + (100 - Math.min(...values))) / 2);
+const luckElement = document.getElementById('luckScore');
+luckElement.textContent = luckScore;
+luckElement.style.animation = 'none';
+setTimeout(() => {
+luckElement.style.animation = 'countUp 2s ease-out forwards';
+}, 10);
+}
+
+function updateEnergyAnalysis(energies) {
+const dominantElement = Object.keys(energies).reduce((a, b) => energies[a] > energies[b] ? a : b);
+const analysis = elementAnalysis[dominantElement];
+if (analysis) {
+document.getElementById('personalityText').textContent = analysis.personality;
+document.getElementById('careerText').textContent = analysis.career;
+document.getElementById('loveText').textContent = analysis.love;
+document.getElementById('healthText').textContent = analysis.health;
+}
+}
+
+function updateBasicInfo(year, month, day) {
+// 这个函数现在不需要了
+}
+
+function getZodiacSign(month, day) {
+for (const [sign, data] of Object.entries(zodiacData)) {
+const [startMonth, startDay, endMonth, endDay] = data.dates;
+if (startMonth > endMonth) {
+if ((month === startMonth && day >= startDay) || (month === endMonth && day <= endDay) || (month > startMonth || month < endMonth))
+return sign;
+} else {
+if ((month === startMonth && day >= startDay) || (month === endMonth && day <= endDay))
+return sign;
+}
+}
+return '白羊座';
+}
+
+function getChineseZodiac(year) {
+const zodiacs = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+return zodiacs[(year - 1900) % 12];
+}
+
+function updateZodiacInfo(birthDate) {
+const date = new Date(birthDate);
+const month = date.getMonth() + 1;
+const day = date.getDate();
+const year = date.getFullYear();
+
+const zodiacSign = getZodiacSign(month, day);
+const zodiacInfo = zodiacData[zodiacSign];
+document.getElementById('constellationIcon').src = zodiacInfo.icon;
+document.getElementById('constellationName').textContent = `${zodiacSign} / ${zodiacInfo.en}`;
+
+const chineseZodiac = getChineseZodiac(year);
+const zodiacInfoCN = chineseZodiacData[chineseZodiac];
+document.getElementById('chineseZodiacIcon').textContent = zodiacInfoCN.icon;
+document.getElementById('chineseZodiac').textContent = `${chineseZodiac} / ${zodiacInfoCN.en}`;
+}
+
+// 自动保存功能
+function autoSaveUserData() {
+const userData = {
+name: document.getElementById('userName').value,
+birthDate: document.getElementById('birthDate').value,
+birthTime: document.getElementById('birthTime').value,
+gender: document.getElementById('gender').value,
+birthPlace: document.getElementById('birthPlace').value,
+timestamp: new Date().toISOString()
+};
+if (userData.name || userData.birthDate) {
+localStorage.setItem('fiveElementsUserData', JSON.stringify(userData));
+}
+}
+
+function loadUserDataSilently() {
+const savedData = localStorage.getItem('fiveElementsUserData');
+if (savedData) {
+try {
+const userData = JSON.parse(savedData);
+document.getElementById('userName').value = userData.name || '';
+document.getElementById('birthDate').value = userData.birthDate || '';
+document.getElementById('birthTime').value = userData.birthTime || '';
+document.getElementById('gender').value = userData.gender || 'male';
+document.getElementById('birthPlace').value = userData.birthPlace || '';
+} catch (error) {
+console.error('加载用户数据失败:', error);
+}
+}
+}
+
+function setupAutoSave() {
+['userName', 'birthDate', 'birthTime', 'gender', 'birthPlace'].forEach(inputId => {
+const element = document.getElementById(inputId);
+if (element) {
+element.addEventListener('input', autoSaveUserData);
+element.addEventListener('change', autoSaveUserData);
+}
+});
+}
+
+// 性能优化：节流函数
+function throttle(func, limit) {
+let inThrottle;
+return function() {
+const args = arguments;
+const context = this;
+if (!inThrottle) {
+func.apply(context, args);
+inThrottle = true;
+setTimeout(() => inThrottle = false, limit);
+}
+}
+}
+
+// 页面加载初始化
+window.addEventListener('load', function() {
+initCharts();
+setupAutoSave();
+loadUserDataSilently();
+
+const defaultDate = new Date();
+defaultDate.setFullYear(defaultDate.getFullYear() - 30);
+const formattedDate = defaultDate.toISOString().split('T')[0];
+if (!document.getElementById('birthDate').value) {
+document.getElementById('birthDate').value = "2000-01-01";
+}
+
+const defaultEnergies = { wood: 40, fire: 90, earth: 70, metal: 50, water: 60 };
+updateRadarChart(defaultEnergies);
+updateEnergyBars(defaultEnergies);
+updateLuckPreferences(defaultEnergies);
+updateEnergyAnalysis(defaultEnergies);
+updateZodiacInfo("2000-01-01");
+updateGanzhiDisplay(null, document.getElementById('birthTime').value);
+
+// 初始化时也更新用户名显示
+const userName = document.getElementById('userName').value;
+updateCoreAttribute(null, userName);
+});
+
+// 性能优化：节流窗口调整事件
+window.addEventListener('resize', throttle(function() {
+if (radar) radar.resize();
+if (trend) trend.resize();
+}, 250));
+</script>
+</body>
+</html>
